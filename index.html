@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ankita Bandal (@Ankita2005899) · GitHub Profile Dashboard</title>
+<style>
+:root{
+  --bg:#0d1117; --surface:#161b22; --surface2:#1f2733; --border:#30363d;
+  --text:#e6edf3; --muted:#8b949e; --accent:#ff7a1a; --gold:#ffd54a; --cyan:#38bdf8; --green:#3fb950;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100vh;background:var(--bg);color:var(--text);font:400 15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ===== 3-SECOND FULL-SCREEN BLUR WELCOME SPLASH ===== */
+#appShell{transition:filter .65s ease,transform .65s ease;padding-bottom:74px}
+body.splash-active #appShell{filter:blur(16px) brightness(.75);transform:scale(1.01);pointer-events:none;user-select:none}
+#splashOverlay{
+  position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(circle at 30% 25%,rgba(31,77,74,.55),rgba(11,22,40,.78));
+  backdrop-filter:blur(10px);transition:opacity .55s ease,visibility .55s ease;
+}
+#splashOverlay.done{opacity:0;visibility:hidden;pointer-events:none}
+.splash-card{
+  max-width:560px;width:100%;text-align:center;background:rgba(15,24,38,.92);border:1.5px solid rgba(255,213,74,.4);
+  border-radius:24px;padding:34px 28px;box-shadow:0 28px 80px rgba(0,0,0,.65);animation:popIn .45s ease both;
+}
+.splash-avatar-wrap{position:relative;width:128px;height:128px;margin:0 auto 18px;display:grid;place-items:center}
+.splash-ring{
+  position:absolute;inset:-6px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--accent),var(--gold),var(--cyan),var(--green),var(--accent));
+  animation:spin 2.8s linear infinite;padding:4px;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+.splash-avatar{width:118px;height:118px;border-radius:50%;object-fit:cover;border:3px solid var(--bg);background:#1b3a4b}
+.splash-card h1{margin:0 0 8px;font-size:1.55rem;line-height:1.25;color:#fff}
+.splash-card h1 em{font-style:normal;color:var(--gold)}
+.splash-sub{margin:0 0 18px;color:#cfe2ed;font-size:.95rem}
+.splash-bar{height:8px;width:100%;background:#1e2c3d;border-radius:999px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+.splash-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--gold),var(--cyan));border-radius:999px;animation:fillBar 3s cubic-bezier(.2,.85,.3,1) forwards}
+.splash-meta{margin-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted)}
+.splash-skip{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:4px 12px;cursor:pointer;font:inherit}
+.splash-skip:hover{border-color:var(--gold)}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fillBar{from{width:4%}to{width:100%}}
+@keyframes popIn{from{opacity:0;transform:scale(.93) translateY(10px)}to{opacity:1;transform:none}}
+
+/* ===== GITHUB-STYLE HEADER & NAVIGATION ===== */
+.gh-header{background:#010409;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.gh-top{max-width:1280px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.gh-brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:1.05rem}
+.gh-search{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gh-search input{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:6px 12px;color:var(--text);font:inherit;width:230px}
+.gh-search input:focus{outline:none;border-color:var(--cyan)}
+.pill-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:8px;font-weight:600;font-size:.85rem;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+.pill-btn:hover{border-color:var(--cyan);text-decoration:none}
+.pill-btn.gold{background:linear-gradient(90deg,var(--accent),var(--gold));color:#1a1200;border:0}
+
+.gh-tabs{max-width:1280px;margin:0 auto;padding:0 20px;display:flex;gap:6px;overflow-x:auto}
+.tab-btn{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:10px 14px;font:600 .92rem inherit;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:#fff;border-bottom-color:var(--accent)}
+.cnt{background:var(--surface2);color:var(--text);border-radius:999px;padding:1px 8px;font-size:.76rem}
+
+/* ===== MAIN WORKSPACE GRID ===== */
+.main-wrap{max-width:1280px;margin:24px auto;padding:0 20px;display:grid;grid-template-columns:290px 1fr;gap:24px;align-items:start}
+@media(max-width:920px){.main-wrap{grid-template-columns:1fr}}
+
+.profile-side{position:sticky;top:110px}
+@media(max-width:920px){.profile-side{position:static}}
+.avatar-lg{width:100%;max-width:260px;aspect-ratio:1/1;border-radius:50%;object-fit:cover;border:2px solid var(--border);display:block;background:var(--surface)}
+.p-name{margin:16px 0 2px;font-size:1.55rem;line-height:1.2}
+.p-user{color:var(--muted);font-size:1.1rem;font-weight:300;margin:0 0 12px}
+.p-bio{margin:0 0 14px;font-size:.94rem;color:#d0d7de}
+.p-list{list-style:none;margin:14px 0;padding:0;display:grid;gap:8px;font-size:.88rem;color:#d0d7de}
+.p-list li{display:flex;align-items:center;gap:8px}
+.p-btns{display:grid;gap:8px;margin-top:14px}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:18px}
+.card h2{margin:0 0 10px;font-size:1.18rem;display:flex;align-items:center;gap:8px}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tech-pill{background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.8rem;font-weight:600;color:#cfe8f7}
+
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.proj-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,border-color .18s;cursor:pointer}
+.proj-card:hover{transform:translateY(-3px);border-color:var(--cyan)}
+.proj-thumb{width:100%;height:175px;object-fit:cover;background:#09131e;border-bottom:1px solid var(--border)}
+.proj-body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.proj-body h3{margin:0;font-size:1rem;color:#fff}
+.proj-body p{margin:0;color:var(--muted);font-size:.85rem;flex:1}
+.proj-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:.8rem}
+.lang-dot{display:inline-flex;align-items:center;gap:5px;color:#d0d7de}
+.lang-dot i{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+.repo-row{padding:16px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.repo-row:last-child{border-bottom:0}
+.repo-row h3{margin:0 0 4px;font-size:1.05rem}
+.repo-row p{margin:0 0 6px;color:var(--muted);font-size:.88rem}
+.repo-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+
+.detail-banner{width:100%;max-height:420px;object-fit:contain;border-radius:10px;background:#09131e;border:1px solid var(--border);margin:12px 0}
+
+/* ===== PERMANENT FIXED ANIMATED BOTTOM FOOTER ===== */
+#fixedFooter{
+  position:fixed;left:0;right:0;bottom:0;z-index:1500;
+  background:linear-gradient(90deg,#0b1628 0%,#153447 50%,#1f4d4a 100%);
+  border-top:2px solid rgba(255,213,74,.45);
+  box-shadow:0 -8px 28px rgba(0,0,0,.45);
+  overflow:hidden;
+}
+.footer-glow{
+  position:absolute;top:0;left:-30%;width:35%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--cyan),transparent);
+  animation:sweep 3.2s ease-in-out infinite;
+}
+.footer-inner{
+  max-width:1280px;margin:0 auto;padding:10px 20px;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.footer-name{
+  display:flex;align-items:center;gap:10px;font-weight:700;font-size:.95rem;color:#fff;
+  animation:floatSlow 3s ease-in-out infinite;
+}
+.pulse-dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulseDot 1.6s infinite}
+.footer-links{display:flex;gap:12px;flex-wrap:wrap;font-size:.84rem}
+.footer-links button,.footer-links a{
+  background:rgba(255,255,255,.08);color:#e6edf3;border:1px solid rgba(255,255,255,.18);
+  border-radius:999px;padding:4px 12px;font:600 .8rem inherit;cursor:pointer;text-decoration:none;
+}
+.footer-links button:hover,.footer-links a:hover{border-color:var(--gold);color:var(--gold)}
+
+@keyframes sweep{0%{left:-35%}100%{left:105%}}
+@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+</style>
+</head>
+<body class="splash-active">
+
+<!-- 3-Second Full-Screen Blur Welcome Splash -->
+<div id="splashOverlay" role="dialog" aria-modal="true" aria-label="Welcome screen">
+  <div class="splash-card">
+    <div class="splash-avatar-wrap">
+      <div class="splash-ring"></div>
+      <img class="splash-avatar" id="splashAvatar" src="https://avatars.githubusercontent.com/Ankita2005899" alt="Ankita Bandal">
+    </div>
+    <h1>Welcome to <em>Ankita Bandal's</em> Dashboard Screen of GitHub</h1>
+    <p class="splash-sub">Full-Stack Web &amp; AI/ML Developer · T.Y. B.Tech AI &amp; Data Science · Pune, India</p>
+    <div class="splash-bar"><div class="splash-fill"></div></div>
+    <div class="splash-meta">
+      <span id="splashTimer">Opening GitHub profile dashboard in 3s…</span>
+      <button type="button" class="splash-skip" id="skipSplash">Enter Now &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<div id="appShell">
+  <header class="gh-header">
+    <div class="gh-top">
+      <a class="gh-brand" href="#overview" onclick="setTab('overview');return false;">
+        <svg height="28" viewBox="0 0 16 16" width="28" fill="#ffffff" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        <span>Ankita2005899 <span style="color:var(--muted);font-weight:400">/ GitHub Dashboard</span></span>
+      </a>
+      <div class="gh-search">
+        <input id="searchBox" type="search" placeholder="Filter repositories or projects…">
+        <a class="pill-btn gold" href="https://ankita2005899.github.io/portfolio/" target="_blank" rel="noopener">🌐 Portfolio</a>
+        <a class="pill-btn" href="https://github.com/Ankita2005899" target="_blank" rel="noopener">Open github.com</a>
+      </div>
+    </div>
+    <nav class="gh-tabs" aria-label="Dashboard sections">
+      <button type="button" class="tab-btn active" data-tab="overview">📖 Overview</button>
+      <button type="button" class="tab-btn" data-tab="repos">📦 Repositories <span class="cnt" id="repoCount">11</span></button>
+      <button type="button" class="tab-btn" data-tab="projects">🌟 Visual Output Showcase <span class="cnt">10</span></button>
+      <button type="button" class="tab-btn" data-tab="stats">📊 GitHub Stats &amp; Activity</button>
+    </nav>
+  </header>
+
+  <main class="main-wrap">
+    <aside class="profile-side">
+      <img class="avatar-lg" id="sideAvatar" src="https://avatars.githubusercontent.com/Ankita2005899" alt="Ankita Bandal">
+      <h2 class="p-name" id="pName">Ankita Bandal</h2>
+      <p class="p-user">Ankita2005899 · she/her</p>
+      <p class="p-bio" id="pBio">Full-Stack &amp; AI Developer | Creator of ClassMitra (AI Smart TV Board &amp; Classroom Suite) | Building with Python, FastAPI &amp; Modern Web</p>
+      <ul class="p-list">
+        <li>🏢 <span>Zeal Institutes, Pune · Independent Developer</span></li>
+        <li>📍 <span>Maharashtra, India (IST UTC+05:30)</span></li>
+        <li>🔗 <a href="https://ankita2005899.github.io/portfolio/" target="_blank" rel="noopener">ankita2005899.github.io/portfolio/</a></li>
+        <li>👥 <span id="pFollowers">GitHub Open-Source Builder</span></li>
+      </ul>
+      <div class="p-btns">
+        <a class="pill-btn gold" style="justify-content:center" href="https://ankita2005899.github.io/portfolio/" target="_blank" rel="noopener">✨ Open Live Portfolio</a>
+        <a class="pill-btn" style="justify-content:center" href="https://github.com/Ankita2005899" target="_blank" rel="noopener">View Native GitHub Profile</a>
+      </div>
+    </aside>
+
+    <section id="mainContent" aria-live="polite"></section>
+  </main>
+</div>
+
+<!-- Permanent Sticky Animated Bottom Footer across ALL tabs, scrolling & project views -->
+<footer id="fixedFooter" role="contentinfo" aria-label="Persistent Ankita Bandal Footer">
+  <div class="footer-glow"></div>
+  <div class="footer-inner">
+    <div class="footer-name">
+      <span class="pulse-dot"></span>
+      <span>✨ Hey! You are on <b>Ankita Bandal's</b> GitHub Account · Full-Stack &amp; AI Developer</span>
+    </div>
+    <div class="footer-links">
+      <button type="button" onclick="setTab('overview')">Overview</button>
+      <button type="button" onclick="setTab('repos')">All Repositories</button>
+      <button type="button" onclick="setTab('projects')">Visual Projects</button>
+      <a href="https://ankita2005899.github.io/portfolio/" target="_blank" rel="noopener">Portfolio ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const PROJECTS = [
+  {
+    id:"classmitra-studio", title:"ClassMitra — AI Lecture Studio & College Portal", repo:"classmitra",
+    lang:"Python / FastAPI", color:"#3572A5",
+    summary:"Complete school/college management portal with Admin & Student dashboards, view-only attendance tracking, routed assignment submissions, PPT generator & Human Teacher video studio.",
+    img:"https://raw.githubusercontent.com/Ankita2005899/classmitra/main/docs/screenshots/03b-teacher-video.png",
+    url:"https://github.com/Ankita2005899/classmitra", live:"https://classmitra.onrender.com"
+  },
+  {
+    id:"classmitra-board", title:"ClassMitra — Smart TV Classroom Board (WhisperFlow)", repo:"classmitra",
+    lang:"JavaScript / AI", color:"#f1e05a",
+    summary:"Interactive smart classroom whiteboard featuring WhisperFlow far-field speech recognition, subject-aware visual search, touchscreen pen/lasso eraser & multi-language Code Studio.",
+    img:"https://raw.githubusercontent.com/Ankita2005899/classmitra/main/docs/screenshots/04-smartboard.png",
+    url:"https://github.com/Ankita2005899/classmitra", live:""
+  },
+  {
+    id:"bhargavi-housing", title:"Bhargavi Housing Society", repo:"bhargavi-housing-society",
+    lang:"Python / Flask", color:"#3572A5",
+    summary:"Resident governance portal for society notices, events, maintenance workflows, and community welfare schemes.",
+    img:"https://raw.githubusercontent.com/Ankita2005899/bhargavi-housing-society/main/docs/screenshots/home.png",
+    url:"https://github.com/Ankita2005899/bhargavi-housing-society", live:"https://bhargavi-housing-society.onrender.com"
+  },
+  {
+    id:"bhargavi-dairy", title:"Bhargavi DairyLoop", repo:"Bhargavi-DairyLoop",
+    lang:"Full-Stack Web", color:"#e34c26",
+    summary:"Farm-to-doorstep dairy e-commerce and daily delivery operations platform with product ordering and management dashboard.",
+    img:"https://raw.githubusercontent.com/Ankita2005899/Bhargavi-DairyLoop/main/docs/screenshots/home.png",
+    url:"https://github.com/Ankita2005899/Bhargavi-DairyLoop", live:""
+  },
+  {
+    id:"marketsage", title:"MarketSage (StockSage)", repo:"marketsage",
+    lang:"Python / Analytics", color:"#3572A5",
+    summary:"AI stock signal analytics & investment insight dashboard with interactive market trend tracking.",
+    img:"https://raw.githubusercontent.com/Ankita2005899/marketsage/main/docs/screenshots/dashboard.png",
+    url:"https://github.com/Ankita2005899/marketsage", live:""
+  },
+  {
+    id:"scriptsync", title:"ScriptSync", repo:"scriptsync",
+    lang:"Python / Whisper", color:"#3572A5",
+    summary:"AI video transcription powered by Faster-Whisper with automated multi-language subtitle translation.",
+    img:"https://raw.githubusercontent.com/Ankita2005899/scriptsync/main/docs/screenshots/home.png",
+    url:"https://github.com/Ankita2005899/scriptsync", live:""
+  },
+  {
+    id:"mlr-mumbai", title:"Multiple Linear Regression (Mumbai Housing)", repo:"multiple-linear-regression",
+    lang:"Machine Learning", color:"#38bdf8",
+    summary:"Polynomial(2) + Ridge regression model trained on 55k+ real Mumbai housing listings (R² ≈ 0.85) with Streamlit web app.",
+    img:"https://raw.githubusercontent.com/Ankita2005899/multiple-linear-regression/main/outputs/poly2_ridge_diagnostics.png",
+    url:"https://github.com/Ankita2005899/multiple-linear-regression", live:""
+  },
+  {
+    id:"logreg-student", title:"Student Performance Logistic Regression", repo:"logistic-regression-",
+    lang:"Machine Learning", color:"#38bdf8",
+    summary:"UCI student performance risk classification with ROC/PR diagnostic curves and Streamlit probability risk gauge.",
+    img:"https://raw.githubusercontent.com/Ankita2005899/logistic-regression-/main/visualizations/roc_pr_curves.png",
+    url:"https://github.com/Ankita2005899/logistic-regression-", live:""
+  },
+  {
+    id:"knn-cancer", title:"KNN Breast Cancer Detection", repo:"knn-breast-cancer-detection",
+    lang:"Machine Learning", color:"#43d97b",
+    summary:"10-Fold Cross Validation + GridSearchCV KNN pipeline achieving 95.61% accuracy and 99.26% ROC-AUC.",
+    img:"https://raw.githubusercontent.com/Ankita2005899/knn-breast-cancer-detection/main/docs/knn-results.svg",
+    url:"https://github.com/Ankita2005899/knn-breast-cancer-detection", live:""
+  },
+  {
+    id:"slr-housing", title:"Simple Linear Regression", repo:"simple-linear-regression",
+    lang:"Machine Learning", color:"#ff7a1a",
+    summary:"House Price vs Area Ordinary Least Squares fit & Streamlit prediction interface on 55k+ listings.",
+    img:"https://raw.githubusercontent.com/Ankita2005899/simple-linear-regression/main/docs/screenshots/regression-output.png",
+    url:"https://github.com/Ankita2005899/simple-linear-regression", live:""
+  }
+];
+
+let reposCache = PROJECTS.map(p => ({ name: p.repo, description: p.summary, language: p.lang, stargazers_count: 0, forks_count: 0, html_url: p.url }));
+let currentTab = "overview", activeProject = null, searchQuery = "";
+
+/* ===== 3-SECOND SPLASH DISMISSAL ===== */
+function closeSplash(){
+  const s = document.getElementById("splashOverlay");
+  if (s) s.classList.add("done");
+  document.body.classList.remove("splash-active");
+}
+let secLeft = 3;
+const tEl = document.getElementById("splashTimer");
+const iv = setInterval(() => {
+  secLeft--;
+  if (secLeft > 0 && tEl) tEl.textContent = `Opening GitHub profile dashboard in ${secLeft}s…`;
+  else clearInterval(iv);
+}, 1000);
+setTimeout(closeSplash, 3000);
+document.getElementById("skipSplash").onclick = () => { clearInterval(iv); closeSplash(); };
+
+/* ===== NAVIGATION & RENDER ===== */
+function setTab(t){
+  currentTab = t;
+  activeProject = null;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function openProject(id){
+  activeProject = PROJECTS.find(x => x.id === id) || null;
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => setTab(b.dataset.tab));
+document.getElementById("searchBox").addEventListener("input", e => {
+  searchQuery = e.target.value.trim().toLowerCase();
+  if (currentTab === "overview" && searchQuery) setTab("repos");
+  else render();
+});
+
+const esc = v => String(v || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function renderProjectDetail(p){
+  return `<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+      <button type="button" class="pill-btn" onclick="activeProject=null;render();">&larr; Back</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${p.live ? `<a class="pill-btn gold" href="${esc(p.live)}" target="_blank" rel="noopener">🌐 Live App</a>` : ""}
+        <a class="pill-btn" href="${esc(p.url)}" target="_blank" rel="noopener">Open Repo on GitHub ↗</a>
+      </div>
+    </div>
+    <h2 style="font-size:1.35rem;margin-top:8px">${esc(p.title)}</h2>
+    <p class="sub">${esc(p.summary)}</p>
+    <div class="badge-row"><span class="tech-pill">${esc(p.lang)}</span><span class="tech-pill">Repository: Ankita2005899/${esc(p.repo)}</span></div>
+    <img class="detail-banner" src="${esc(p.img)}" alt="${esc(p.title)}">
+  </div>`;
+}
+
+function render(){
+  const box = document.getElementById("mainContent");
+  if (activeProject) { box.innerHTML = renderProjectDetail(activeProject); return; }
+
+  const matchP = PROJECTS.filter(p => !searchQuery || (p.title + p.summary + p.lang).toLowerCase().includes(searchQuery));
+  if (currentTab === "overview") {
+    box.innerHTML = `
+      <div class="card">
+        <h2>👋 Hi, I'm Ankita Bandal</h2>
+        <p class="sub">Full-Stack &amp; AI/ML Developer · Building fast web platforms, ClassMitra AI Classroom Studio &amp; ML Systems.</p>
+        <div class="badge-row">
+          <span class="tech-pill">Python</span><span class="tech-pill">FastAPI</span><span class="tech-pill">Flask</span>
+          <span class="tech-pill">JavaScript</span><span class="tech-pill">MySQL / SQLite</span>
+          <span class="tech-pill">WhisperFlow &amp; GenAI</span><span class="tech-pill">Scikit-Learn</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>🌟 Featured Projects &amp; Live Visual Outputs <span style="font-size:.82rem;color:var(--muted);font-weight:400">(Click any card — footer stays pinned!)</span></h2>
+        <div class="proj-grid">${matchP.slice(0, 6).map(cardHtml).join("")}</div>
+      </div>
+      <div class="card">
+        <h2>📊 GitHub Activity &amp; Contribution Snake</h2>
+        <img src="https://raw.githubusercontent.com/Ankita2005899/Ankita2005899/output/github-contribution-grid-snake.svg" alt="Contribution Snake" style="width:100%;border-radius:10px">
+      </div>`;
+    return;
+  }
+
+  if (currentTab === "projects") {
+    box.innerHTML = `<div class="card"><h2>🌟 All Project Outputs (${matchP.length})</h2><p class="sub">Click any project to inspect its full output preview right inside your dashboard while the footer stays fixed below.</p><div class="proj-grid">${matchP.map(cardHtml).join("") || '<p class="sub">No matching project found.</p>'}</div></div>`;
+    return;
+  }
+
+  if (currentTab === "repos") {
+    const list = reposCache.filter(r => !searchQuery || (r.name + (r.description || "") + (r.language || "")).toLowerCase().includes(searchQuery));
+    box.innerHTML = `<div class="card"><h2>📦 Repositories (${list.length})</h2>${list.map(r => {
+      const linked = PROJECTS.find(x => x.repo.toLowerCase() === r.name.toLowerCase());
+      return `<div class="repo-row">
+        <div>
+          <h3><a href="${esc(r.html_url)}" target="_blank" rel="noopener">${esc(r.name)}</a></h3>
+          <p>${esc(r.description || "GitHub project repository")}</p>
+          <div class="repo-meta">${r.language ? `<span>● ${esc(r.language)}</span>` : ""}<span>★ ${r.stargazers_count || 0}</span><span>⑂ ${r.forks_count || 0}</span></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${linked ? `<button type="button" class="pill-btn gold" onclick="openProject('${linked.id}')">👁 Preview Output</button>` : ""}
+          <a class="pill-btn" href="${esc(r.html_url)}" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>`;
+    }).join("") || '<p class="sub">No matching repositories.</p>'}</div>`;
+    return;
+  }
+
+  box.innerHTML = `
+    <div class="card">
+      <h2>📊 GitHub Stats &amp; Top Languages</h2>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
+        <img height="175" src="https://github-readme-stats.vercel.app/api?username=Ankita2005899&show_icons=true&theme=tokyonight&hide_border=true" alt="GitHub Stats">
+        <img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Ankita2005899&layout=compact&theme=tokyonight&hide_border=true" alt="Top Languages">
+      </div>
+      <div style="text-align:center;margin-top:14px">
+        <img src="https://streak-stats.demolab.com?user=Ankita2005899&theme=tokyonight&hide_border=true" alt="GitHub Streak" style="max-width:100%">
+      </div>
+    </div>`;
+}
+
+function cardHtml(p){
+  return `<article class="proj-card" onclick="openProject('${p.id}')">
+    <img class="proj-thumb" src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy">
+    <div class="proj-body">
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.summary)}</p>
+      <div class="proj-foot">
+        <span class="lang-dot"><i style="background:${p.color}"></i>${esc(p.lang)}</span>
+        <span style="color:var(--gold);font-weight:700">Inspect &rarr;</span>
+      </div>
+    </div>
+  </article>`;
+}
+
+render();
+
+/* Sync live data from GitHub API without blocking initial render */
+fetch("https://api.github.com/users/Ankita2005899").then(r => r.ok ? r.json() : null).then(u => {
+  if (!u) return;
+  if (u.avatar_url) { document.getElementById("sideAvatar").src = u.avatar_url; document.getElementById("splashAvatar").src = u.avatar_url; }
+  if (u.name) document.getElementById("pName").textContent = u.name;
+  if (u.bio) document.getElementById("pBio").textContent = u.bio;
+  document.getElementById("pFollowers").textContent = `${u.public_repos || 11} public repos · ${u.followers || 0} followers · ${u.following || 0} following`;
+}).catch(() => {});
+
+fetch("https://api.github.com/users/Ankita2005899/repos?per_page=100&sort=updated").then(r => r.ok ? r.json() : null).then(list => {
+  if (!Array.isArray(list) || !list.length) return;
+  reposCache = list;
+  document.getElementById("repoCount").textContent = list.length;
+  if (currentTab === "repos" && !activeProject) render();
+}).catch(() => {});
+</script>
+</body>
+</html>
